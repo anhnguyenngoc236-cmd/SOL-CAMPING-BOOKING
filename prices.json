@@ -1,6 +1,6 @@
 {
  "_huongDan": "SỬA GIÁ: chỉ đổi con số sau chữ \"price\". Giữ nguyên dấu phẩy, dấu ngoặc kép và dấu ngoặc nhọn. Giá viết liền, không dấu chấm (ví dụ 755000). Sau khi lưu, tải lại trang để áp dụng.",
- "updated": "2026-10-31",
+ "updated": "2026-12-29",
  "settings": {
   "depositRate": 0.5,
   "depositRoundTo": 1000,
@@ -47,11 +47,13 @@
    "Gas",
    "Đồ ăn",
    "Ghi chú"
-  ]
+  ],
+  "nightStart": "14:00",
+  "nightHours": 22
  },
  "stayGroups": {
-  "Mặt biển": "Mỗi lượt sử dụng 6 tiếng",
-  "Bờ kè": "Mỗi lượt sử dụng 6 tiếng",
+  "Mặt biển": "Combo: lượt 6 tiếng hoặc qua đêm · Sàn: qua đêm",
+  "Bờ kè": "Combo: lượt 6 tiếng hoặc qua đêm · Sàn: qua đêm",
   "Khu sân khấu": "Tổ chức sự kiện · giá theo lượt",
   "Khu cộng đồng": "Bao khu · giá theo lượt"
  },
@@ -60,7 +62,7 @@
    "group": "Mặt biển",
    "id": "combo-mb",
    "name": "Combo mặt biển",
-   "desc": "Sàn + lều, gồm 1 bàn, 4 ghế · tối đa 18 người",
+   "desc": "Sàn + lều (lều 13–16), gồm 1 bàn, 4 ghế · tối đa 18 người",
    "price": 915000,
    "per": "/ lượt 6 tiếng",
    "cap": 18,
@@ -69,20 +71,33 @@
   },
   {
    "group": "Mặt biển",
+   "id": "combo-mb-dem",
+   "name": "Combo mặt biển qua đêm",
+   "desc": "Lều hơi lớn hướng biển (lều 11, 12): sàn 42 m², 1 bàn, 4 ghế · tối đa 8 khách/lều · nhận 14h, trả 12h hôm sau",
+   "price": 1568000,
+   "per": "/ lều / đêm",
+   "cap": 8,
+   "sang": true,
+   "night": true,
+   "max": 20
+  },
+  {
+   "group": "Mặt biển",
    "id": "san-mb",
-   "name": "Sàn mặt biển",
-   "desc": "Chưa gồm bàn ghế · tối đa 18 người",
-   "price": 595000,
-   "per": "/ lượt 6 tiếng",
+   "name": "Sàn mặt biển qua đêm",
+   "desc": "Sàn lớn 42 m² (sàn 17, 18, 19), tự mang lều · chưa gồm bàn ghế · tối đa 18 người",
+   "price": 678000,
+   "per": "/ sàn / đêm",
    "cap": 18,
    "sang": true,
-   "max": 20
+   "max": 20,
+   "night": true
   },
   {
    "group": "Bờ kè",
    "id": "combo-bk",
    "name": "Combo bờ kè",
-   "desc": "Sàn + lều, gồm 1 bàn, 2 ghế · tối đa 10 người",
+   "desc": "Sàn + lều (lều 5–8), gồm 1 bàn, 2 ghế · tối đa 10 người",
    "price": 455000,
    "per": "/ lượt 6 tiếng",
    "cap": 10,
@@ -91,14 +106,27 @@
   },
   {
    "group": "Bờ kè",
+   "id": "combo-bk-dem",
+   "name": "Combo bờ kè qua đêm",
+   "desc": "Lều hơi nhỏ ven bờ kè (lều 9, 10): sàn 14 m², 1 bàn, 2 ghế · tối đa 4 khách/lều · nhận 14h, trả 12h hôm sau",
+   "price": 666000,
+   "per": "/ lều / đêm",
+   "cap": 4,
+   "sang": true,
+   "night": true,
+   "max": 20
+  },
+  {
+   "group": "Bờ kè",
    "id": "san-bk",
-   "name": "Sàn bờ kè",
-   "desc": "Chưa gồm bàn ghế · tối đa 10 người",
-   "price": 250000,
-   "per": "/ lượt 6 tiếng",
+   "name": "Sàn bờ kè qua đêm",
+   "desc": "Sàn nhỏ 14 m² (sàn 1, 2, 3), tự mang lều · chưa gồm bàn ghế · tối đa 10 người",
+   "price": 369000,
+   "per": "/ sàn / đêm",
    "cap": 10,
    "sang": true,
-   "max": 20
+   "max": 20,
+   "night": true
   },
   {
    "group": "Bờ kè",
@@ -240,7 +268,18 @@
    "name": "Bàn gỗ lớn",
    "unit": "cái",
    "price": 150000,
-   "note": "6 người/bàn · chỉ dùng tại khu sân khấu, cộng đồng"
+   "note": "6 người/bàn · dùng ở khu cộng đồng hoặc khu mái che",
+   "variants": [
+    {
+     "id": "cd",
+     "label": "khu cộng đồng"
+    },
+    {
+     "id": "mc",
+     "label": "khu mái che"
+    }
+   ],
+   "aloneAs": "Bàn gỗ"
   },
   {
    "group": "thiet-bi",
@@ -282,7 +321,9 @@
    "id": "tu-camp",
    "name": "Phí tự camp",
    "unit": "người",
-   "price": 30000
+   "price": 30000,
+   "asStay": "Tự camp khu cộng đồng",
+   "note": "Khách tự mang lều, dựng ở khu cộng đồng"
   },
   {
    "group": "dich-vu",
@@ -719,15 +760,17 @@
       },
       {
        "id": "cgd-ca-thu",
-       "name": "Cá thu 1 nắng rán/sốt cà chua",
+       "name": "Cá thu 1 nắng",
        "price": 200000,
-       "unit": "đĩa"
+       "unit": "đĩa",
+       "variants": ["rán", "sốt cà chua"]
       },
       {
        "id": "cgd-ca-dui",
-       "name": "Cá đùi gà chiên mắm/rán",
+       "name": "Cá đùi gà",
        "price": 180000,
-       "unit": "đĩa"
+       "unit": "đĩa",
+       "variants": ["chiên mắm", "rán"]
       }
      ]
     },
