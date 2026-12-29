@@ -17,7 +17,7 @@
   --brick:#6b2418; --rust:#b8452a; --orange:#e0622f; --teal:#2f7d6e; --line:#ecd9cd; --line2:#dcc3b5;
   --warn-bg:#fff3cc; --warn-fg:#6b4a00; --err-bg:#fde3df; --err-fg:#9b2c1f; --ok-bg:#e1f3e8; --ok-fg:#1e5c3b; --info-bg:#e8eef5; --info-fg:#1f4e79;
   --r:14px; --serif:"Fraunces",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --top:58px;
+  --top:58px; --nav:46px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -153,10 +153,24 @@ footer{color:var(--muted);font-size:.76rem;text-align:center;padding:6px 12px 20
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+.qnav{position:sticky;top:var(--top);z-index:45;background:var(--cream);border-bottom:1.5px solid var(--line);height:var(--nav)}
+.qn{display:flex;gap:6px;align-items:center;height:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qn::-webkit-scrollbar{display:none}
+.qn a{flex:none;text-decoration:none;border:1.5px solid var(--line2);background:var(--white);border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--muted);min-height:34px;display:inline-flex;align-items:center}
+.qn a:hover{border-color:var(--orange);color:var(--brick)}
+.qn a.on{background:var(--brick);border-color:var(--brick);color:#fff}
+#s-khach,#s-stay,#s-thue,#s-food,#s-extra,#out,.sub[id]{scroll-margin-top:calc(var(--top) + var(--nav) + 10px)}
+.col-out,.col-build{min-width:0}
+.col-out .card{min-width:0}
+.otable{max-width:100%}
+.sub h3{white-space:nowrap}
+.vsel{margin-top:6px;grid-column:1}
+.vsel button{padding:5px 11px;min-height:32px;font-size:.8rem}
 @media (min-width:1000px){
+  .qn .only-m{display:none}
   body{padding-bottom:0}
   .ws{grid-template-columns:minmax(0,1fr) 430px;align-items:start}
-  .col-out{position:sticky;top:calc(var(--top) + 12px);max-height:calc(100vh - var(--top) - 24px);overflow:auto;padding-right:2px}
+  .col-out{position:sticky;top:calc(var(--top) + var(--nav) + 12px);max-height:calc(100vh - var(--top) - var(--nav) - 24px);overflow:auto;padding-right:2px}
   .cartbar{display:none}
 }
 @media (max-width:520px){
@@ -175,6 +189,7 @@ footer{color:var(--muted);font-size:.76rem;text-align:center;padding:6px 12px 20
     <div class="bar-r"><span class="chip" id="srcChip">Giá: đang tải…</span><button class="btn ghost sm" id="btnNew" type="button">Đơn mới</button></div>
   </div>
 </header>
+<nav class="qnav" id="qnav" aria-label="Chuyển nhanh đến mục"><div class="wrap qn" id="qn"></div></nav>
 <div class="banner" id="dataErr" hidden></div>
 
 <main class="wrap ws">
@@ -294,7 +309,7 @@ footer{color:var(--muted);font-size:.76rem;text-align:center;padding:6px 12px 20
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="d-prices" type="application/json">{"_huongDan":"SỬA GIÁ: chỉ đổi con số sau chữ \"price\". Giữ nguyên dấu phẩy, dấu ngoặc kép và dấu ngoặc nhọn. Giá viết liền, không dấu chấm (ví dụ 755000). Sau khi lưu, tải lại trang để áp dụng.","updated":"2026-10-31","settings":{"depositRate":0.5,"depositRoundTo":1000,"depositRounding":"nearest","defaultDurationHours":6,"defaultSource":"page","sources":["page","cG"],"_holidaysNote":"Ngày lễ/Tết (định dạng YYYY-MM-DD). Nguồn: Bộ Nội vụ/Thủ tướng, Bộ luật Lao động 2019 Điều 112. CẬP NHẬT MỖI NĂM một lần.","holidays":["2026-01-01","2026-02-14","2026-02-15","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-21","2026-02-22","2026-04-25","2026-04-26","2026-04-27","2026-04-30","2026-05-01","2026-08-31","2026-09-01","2026-09-02","2026-09-03"],"refundHours100":72,"refundHours50":48,"sheetCols":["ban","ghe","ban-go","bep-nho","bep-to","bep-ga","noi-lau","vi-nuong","than","ga"],"sheetHeads":["Tên khách","SĐT","CTV","Check in","Tổng bill","Ngày cọc","Số tiền cọc","Bàn","Ghế","Bàn gỗ","Bếp nhỏ","Bếp to","Bếp gas","Nồi muối","Vỉ kẹp","Than","Gas","Đồ ăn","Ghi chú"]},"stayGroups":{"Mặt biển":"Mỗi lượt sử dụng 6 tiếng","Bờ kè":"Mỗi lượt sử dụng 6 tiếng","Khu sân khấu":"Tổ chức sự kiện · giá theo lượt","Khu cộng đồng":"Bao khu · giá theo lượt"},"stays":[{"group":"Mặt biển","id":"combo-mb","name":"Combo mặt biển","desc":"Sàn + lều, gồm 1 bàn, 4 ghế · tối đa 18 người","price":915000,"per":"/ lượt 6 tiếng","cap":18,"sang":true,"max":20},{"group":"Mặt biển","id":"san-mb","name":"Sàn mặt biển","desc":"Chưa gồm bàn ghế · tối đa 18 người","price":595000,"per":"/ lượt 6 tiếng","cap":18,"sang":true,"max":20},{"group":"Bờ kè","id":"combo-bk","name":"Combo bờ kè","desc":"Sàn + lều, gồm 1 bàn, 2 ghế · tối đa 10 người","price":455000,"per":"/ lượt 6 tiếng","cap":10,"sang":true,"max":20},{"group":"Bờ kè","id":"san-bk","name":"Sàn bờ kè","desc":"Chưa gồm bàn ghế · tối đa 10 người","price":250000,"per":"/ lượt 6 tiếng","cap":10,"sang":true,"max":20},{"group":"Bờ kè","id":"ke-go","name":"Kè gỗ trung tâm","desc":"Gồm 8 ghế + 4 bàn","price":350000,"per":"/ lượt 6 tiếng","max":7},{"group":"Khu sân khấu","id":"party-st","name":"Khu sân khấu - Party","desc":"Dưới 50 người · không áp dụng bao khu","price":1000000,"per":"/ lượt","short":"Party","max":1},{"group":"Khu sân khấu","id":"skn-st","name":"Khu sân khấu - Sự kiện nhỏ","desc":"Dưới 100 người","price":2000000,"per":"/ lượt","short":"Sự kiện nhỏ","max":1},{"group":"Khu sân khấu","id":"skl-st","name":"Khu sân khấu - Sự kiện lớn","desc":"Từ 100 người trở lên","price":5000000,"per":"/ lượt","short":"Sự kiện lớn","max":1},{"group":"Khu cộng đồng","id":"skn-cd","name":"Khu cộng đồng - Sự kiện nhỏ","desc":"Dưới 100 người · bao khu","price":1000000,"per":"/ lượt","short":"Sự kiện nhỏ","max":1},{"group":"Khu cộng đồng","id":"skl-cd","name":"Khu cộng đồng - Sự kiện lớn","desc":"Từ 100 người trở lên · bao khu","price":2500000,"per":"/ lượt","short":"Sự kiện lớn","max":1}],"billFixed":[{"label":"Bàn","ids":["ban"]},{"label":"Ghế","ids":["ghe"]},{"label":"Bếp nướng","ids":["bep-nho","bep-to"]},{"label":"Than","ids":["than"]}],"rentals":[{"group":"thiet-bi","id":"ban","name":"Bàn camping","unit":"cái","price":30000,"note":"Dùng tại lều, sàn","billLabel":"Bàn","fmt":"star"},{"group":"thiet-bi","id":"ghe","name":"Ghế camping","unit":"cái","price":20000,"note":"Dùng tại lều, sàn","billLabel":"Ghế","fmt":"star"},{"group":"thiet-bi","id":"bep-nho","name":"Bếp nướng nhỏ","unit":"cái","price":100000,"note":"Chưa gồm than"},{"group":"thiet-bi","id":"than","name":"Than","unit":"kg","price":30000,"fmt":"kg","kgPer":1,"note":"1 túi 2kg = 60.000"},{"group":"thiet-bi","id":"bep-to","name":"Bếp nướng to","unit":"cái","price":200000,"note":"Chưa gồm than"},{"group":"thiet-bi","id":"ban-go","name":"Bàn gỗ lớn","unit":"cái","price":150000,"note":"6 người/bàn · chỉ dùng tại khu sân khấu, cộng đồng"},{"group":"thiet-bi","id":"bep-ga","name":"Bếp ga","unit":"cái","price":50000},{"group":"thiet-bi","id":"ga","name":"Ga","unit":"","price":35000},{"group":"thiet-bi","id":"noi-lau","name":"Nồi + muối lẩu","unit":"","price":30000},{"group":"thiet-bi","id":"vi-nuong","name":"Vỉ nướng kẹp","unit":"cái","price":20000},{"group":"thiet-bi","id":"da","name":"Đá","unit":"túi","price":20000},{"group":"dich-vu","id":"tu-camp","name":"Phí tự camp","unit":"người","price":30000},{"group":"dich-vu","id":"lua-trai","name":"Lửa trại","unit":"lần","price":500000},{"group":"dich-vu","id":"phu-thu-at","name":"Phụ thu âm thanh, ánh sáng công suất lớn","unit":"lượt","price":1000000,"note":"Khi tổ chức sự kiện dùng hệ thống công suất lớn"}],"menu":[{"tab":"Lẩu & BBQ","groups":[{"title":"BBQ","feat":true,"items":[{"id":"bbq-bo-ke","name":"BBQ bờ kè","price":755000,"unit":"phần","desc":"Hàu, tôm, cánh gà, thịt ba chỉ lợn, bò nướng tảng, kim chi, bánh mỳ bơ, dưa chuột chẻ, rau củ + nước chấm + gia vị","tag":"2–3 người","bbq":true,"short":"bờ kè"},{"id":"bbq-mat-bien","name":"BBQ mặt biển","price":1495000,"unit":"phần","desc":"Hàu, mực hoặc bạch tuộc, tôm, cánh gà, thịt ba chỉ lợn, bò nướng tảng, lạp sườn, kim chi, bánh mỳ bơ, dưa chuột chẻ, rau củ + nước chấm + gia vị","tag":"5–6 người","bbq":true,"short":"mặt biển"}]},{"title":"Lẩu cá song","items":[{"id":"ca-song-2","name":"Cá song 2kg","price":1280000,"unit":"phần"},{"id":"ca-song-3","name":"Cá song 3kg","price":1920000,"unit":"phần"},{"id":"ca-song-4","name":"Cá song 4kg","price":2560000,"unit":"phần"}]},{"title":"Lẩu thập cẩm","items":[{"id":"tc-1","name":"Thập cẩm 1","price":1485000,"unit":"phần","desc":"Ghẹ, bề bề, tôm, ngao, mực, bò","tag":"6 người"},{"id":"tc-2","name":"Thập cẩm 2","price":995000,"unit":"phần","desc":"Bề bề, tôm, ngao, mực, bò","tag":"5 người"},{"id":"tc-3","name":"Thập cẩm 3","price":690000,"unit":"phần","desc":"Tôm, ngao, mực, bò","tag":"4 người"}]}]},{"tab":"Hải sản","groups":[{"title":"Theo đĩa","items":[{"id":"hs-muc-hap","name":"Mực hấp","price":350000,"unit":"đĩa"},{"id":"hs-muc-nhung","name":"Mực nhúng lẩu","price":350000,"unit":"đĩa"},{"id":"hs-tom-nhung","name":"Tôm nhúng lẩu","price":350000,"unit":"đĩa"},{"id":"hs-tom-hap","name":"Tôm hấp","price":350000,"unit":"đĩa"},{"id":"hs-bo-nhung","name":"Bò nhúng lẩu","price":220000,"unit":"đĩa"},{"id":"hs-ngao-nhung","name":"Ngao nhúng lẩu (ngao trắng)","price":150000,"unit":"đĩa"}]},{"title":"Theo cân (kg)","items":[{"id":"hs-hum-tre-nuong","name":"Tôm hùm tre nướng","price":1800000,"unit":"kg"},{"id":"hs-hum-tre-hap","name":"Tôm hùm tre hấp","price":1800000,"unit":"kg"},{"id":"hs-hum-bong-hap","name":"Tôm hùm bông hấp","price":2200000,"unit":"kg"},{"id":"hs-hum-bong-nuong","name":"Tôm hùm bông nướng","price":2200000,"unit":"kg"},{"id":"hs-ghe","name":"Ghẹ hấp","price":1100000,"unit":"kg"},{"id":"hs-cua-gach","name":"Cua gạch hấp","price":1100000,"unit":"kg"},{"id":"hs-cua-thit","name":"Cua thịt hấp","price":950000,"unit":"kg"},{"id":"hs-be-be","name":"Bề bề hấp","price":800000,"unit":"kg"},{"id":"hs-oc-huong","name":"Ốc hương hấp","price":750000,"unit":"kg"}]},{"title":"Ngao hấp (theo bát)","items":[{"id":"hs-ngao-hoa","name":"Ngao hoa hấp","price":300000,"unit":"bát"},{"id":"hs-ngao-2voi","name":"Ngao 2 vòi hấp","price":300000,"unit":"bát"},{"id":"hs-ngao-vang","name":"Ngao vàng hấp","price":350000,"unit":"bát"}]}]},{"tab":"Đồ gọi thêm","groups":[{"title":"Đồ nướng","items":[{"id":"dg-hau-nuong","name":"Hàu nướng","price":20000,"unit":"con"},{"id":"dg-hau-moi","name":"Hàu nướng mọi","price":20000,"unit":"con"},{"id":"dg-hau-mohanh","name":"Hàu nướng mỡ hành","price":20000,"unit":"con"},{"id":"dg-hau-phomai","name":"Hàu nướng phô mai","price":20000,"unit":"con"},{"id":"dg-tom-muoi-ot","name":"Tôm ướp muối ớt","price":210000,"unit":"đĩa"},{"id":"dg-muc-sate","name":"Mực ướp sate (không ướp)","price":210000,"unit":"đĩa"},{"id":"dg-muc-kho","name":"Mực khô nướng","price":300000,"unit":"con"},{"id":"dg-canh-ga","name":"Cánh gà","price":85000,"unit":"phần"},{"id":"dg-ba-chi","name":"Thịt ba chỉ lợn","price":125000,"unit":"đĩa"},{"id":"dg-bo-tang","name":"Bò nướng tảng","price":210000,"unit":"đĩa"},{"id":"dg-lap-suon","name":"Lạp sườn tươi","price":55000,"unit":"phần"}]},{"title":"Gà nguyên con","items":[{"id":"dg-ga-nuong","name":"Gà nướng","price":450000,"unit":"con"},{"id":"dg-ga-hap","name":"Gà hấp","price":450000,"unit":"con"},{"id":"dg-ga-rang-muoi","name":"Gà rang muối","price":450000,"unit":"con"}]},{"title":"Ăn kèm & món chiên","items":[{"id":"dg-kim-chi","name":"Kim chi","price":30000,"unit":"đĩa"},{"id":"dg-banh-my","name":"Bánh mỳ bơ","price":20000,"unit":"phần"},{"id":"dg-dua-chuot","name":"Dưa chuột chẻ","price":20000,"unit":"đĩa"},{"id":"dg-ngo-chien","name":"Ngô chiên","price":50000,"unit":"đĩa"},{"id":"dg-khoai-chien","name":"Khoai chiên","price":50000,"unit":"đĩa"},{"id":"dg-muc-chien","name":"Mực chiên + phồng tôm","price":350000,"unit":"đĩa"},{"id":"dg-phong-tom","name":"Phồng tôm","price":50000,"unit":"đĩa"}]},{"title":"Cơm & mỳ","items":[{"id":"dg-com-chien","name":"Cơm chiên hải sản","price":180000,"unit":"đĩa"},{"id":"dg-my-xao","name":"Mỳ xào hải sản","price":180000,"unit":"đĩa"}]}]},{"tab":"Cơm gia đình","groups":[{"title":"Món mặn","items":[{"id":"cgd-thit-rang","name":"Thịt rang cháy cạnh","price":180000,"unit":"đĩa"},{"id":"cgd-mam-tep","name":"Mắm tép chưng thịt","price":150000,"unit":"đĩa"},{"id":"cgd-trung-duc","name":"Trứng đúc thịt","price":110000,"unit":"đĩa"},{"id":"cgd-trung-ran","name":"Trứng rán","price":70000,"unit":"đĩa"},{"id":"cgd-trung-hau","name":"Trứng rán hàu","price":170000,"unit":"đĩa"},{"id":"cgd-ca-moi","name":"Cá mòi kho","price":180000,"unit":"nồi"},{"id":"cgd-ca-thu","name":"Cá thu 1 nắng rán/sốt cà chua","price":200000,"unit":"đĩa"},{"id":"cgd-ca-dui","name":"Cá đùi gà chiên mắm/rán","price":180000,"unit":"đĩa"}]},{"title":"Canh & cơm","items":[{"id":"cgd-canh-ngao","name":"Canh ngao chua","price":80000,"unit":"bát"},{"id":"cgd-canh-thit","name":"Canh thịt chua","price":80000,"unit":"bát"},{"id":"cgd-com","name":"Cơm trắng","price":30000,"unit":"bát"}]}]}]}</script>
+<script id="d-prices" type="application/json">{"_huongDan":"SỬA GIÁ: chỉ đổi con số sau chữ \"price\". Giữ nguyên dấu phẩy, dấu ngoặc kép và dấu ngoặc nhọn. Giá viết liền, không dấu chấm (ví dụ 755000). Sau khi lưu, tải lại trang để áp dụng.","updated":"2026-12-29","settings":{"depositRate":0.5,"depositRoundTo":1000,"depositRounding":"nearest","defaultDurationHours":6,"defaultSource":"page","sources":["page","cG"],"_holidaysNote":"Ngày lễ/Tết (định dạng YYYY-MM-DD). Nguồn: Bộ Nội vụ/Thủ tướng, Bộ luật Lao động 2019 Điều 112. CẬP NHẬT MỖI NĂM một lần.","holidays":["2026-01-01","2026-02-14","2026-02-15","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-21","2026-02-22","2026-04-25","2026-04-26","2026-04-27","2026-04-30","2026-05-01","2026-08-31","2026-09-01","2026-09-02","2026-09-03"],"refundHours100":72,"refundHours50":48,"sheetCols":["ban","ghe","ban-go","bep-nho","bep-to","bep-ga","noi-lau","vi-nuong","than","ga"],"sheetHeads":["Tên khách","SĐT","CTV","Check in","Tổng bill","Ngày cọc","Số tiền cọc","Bàn","Ghế","Bàn gỗ","Bếp nhỏ","Bếp to","Bếp gas","Nồi muôi","Vỉ kẹp","Than","Gas","Đồ ăn","Ghi chú"],"nightStart":"14:00","nightHours":22},"stayGroups":{"Mặt biển":"Combo: lượt 6 tiếng hoặc qua đêm · Sàn: qua đêm","Bờ kè":"Combo: lượt 6 tiếng hoặc qua đêm · Sàn: qua đêm","Khu sân khấu":"Tổ chức sự kiện · giá theo lượt","Khu cộng đồng":"Bao khu · giá theo lượt"},"stays":[{"group":"Mặt biển","id":"combo-mb","name":"Combo mặt biển","desc":"Sàn + lều (lều 13–16), gồm 1 bàn, 4 ghế · tối đa 18 người","price":915000,"per":"/ lượt 6 tiếng","cap":18,"sang":true,"max":20},{"group":"Mặt biển","id":"combo-mb-dem","name":"Combo mặt biển qua đêm","desc":"Lều hơi lớn hướng biển (lều 11, 12): sàn 42 m², 1 bàn, 4 ghế · tối đa 8 khách/lều · nhận 14h, trả 12h hôm sau","price":1568000,"per":"/ lều / đêm","cap":8,"sang":true,"night":true,"max":20},{"group":"Mặt biển","id":"san-mb","name":"Sàn mặt biển qua đêm","desc":"Sàn lớn 42 m² (sàn 17, 18, 19), tự mang lều · chưa gồm bàn ghế · tối đa 18 người","price":678000,"per":"/ sàn / đêm","cap":18,"sang":true,"max":20,"night":true},{"group":"Bờ kè","id":"combo-bk","name":"Combo bờ kè","desc":"Sàn + lều (lều 5–8), gồm 1 bàn, 2 ghế · tối đa 10 người","price":455000,"per":"/ lượt 6 tiếng","cap":10,"sang":true,"max":20},{"group":"Bờ kè","id":"combo-bk-dem","name":"Combo bờ kè qua đêm","desc":"Lều hơi nhỏ ven bờ kè (lều 9, 10): sàn 14 m², 1 bàn, 2 ghế · tối đa 4 khách/lều · nhận 14h, trả 12h hôm sau","price":666000,"per":"/ lều / đêm","cap":4,"sang":true,"night":true,"max":20},{"group":"Bờ kè","id":"san-bk","name":"Sàn bờ kè qua đêm","desc":"Sàn nhỏ 14 m² (sàn 1, 2, 3), tự mang lều · chưa gồm bàn ghế · tối đa 10 người","price":369000,"per":"/ sàn / đêm","cap":10,"sang":true,"max":20,"night":true},{"group":"Bờ kè","id":"ke-go","name":"Kè gỗ trung tâm","desc":"Gồm 8 ghế + 4 bàn","price":350000,"per":"/ lượt 6 tiếng","max":7},{"group":"Khu sân khấu","id":"party-st","name":"Khu sân khấu - Party","desc":"Dưới 50 người · không áp dụng bao khu","price":1000000,"per":"/ lượt","short":"Party","max":1},{"group":"Khu sân khấu","id":"skn-st","name":"Khu sân khấu - Sự kiện nhỏ","desc":"Dưới 100 người","price":2000000,"per":"/ lượt","short":"Sự kiện nhỏ","max":1},{"group":"Khu sân khấu","id":"skl-st","name":"Khu sân khấu - Sự kiện lớn","desc":"Từ 100 người trở lên","price":5000000,"per":"/ lượt","short":"Sự kiện lớn","max":1},{"group":"Khu cộng đồng","id":"skn-cd","name":"Khu cộng đồng - Sự kiện nhỏ","desc":"Dưới 100 người · bao khu","price":1000000,"per":"/ lượt","short":"Sự kiện nhỏ","max":1},{"group":"Khu cộng đồng","id":"skl-cd","name":"Khu cộng đồng - Sự kiện lớn","desc":"Từ 100 người trở lên · bao khu","price":2500000,"per":"/ lượt","short":"Sự kiện lớn","max":1}],"billFixed":[{"label":"Bàn","ids":["ban"]},{"label":"Ghế","ids":["ghe"]},{"label":"Bếp nướng","ids":["bep-nho","bep-to"]},{"label":"Than","ids":["than"]}],"rentals":[{"group":"thiet-bi","id":"ban","name":"Bàn camping","unit":"cái","price":30000,"note":"Dùng tại lều, sàn","billLabel":"Bàn","fmt":"star"},{"group":"thiet-bi","id":"ghe","name":"Ghế camping","unit":"cái","price":20000,"note":"Dùng tại lều, sàn","billLabel":"Ghế","fmt":"star"},{"group":"thiet-bi","id":"bep-nho","name":"Bếp nướng nhỏ","unit":"cái","price":100000,"note":"Chưa gồm than"},{"group":"thiet-bi","id":"than","name":"Than","unit":"kg","price":30000,"fmt":"kg","kgPer":1,"note":"1 túi 2kg = 60.000"},{"group":"thiet-bi","id":"bep-to","name":"Bếp nướng to","unit":"cái","price":200000,"note":"Chưa gồm than"},{"group":"thiet-bi","id":"ban-go","name":"Bàn gỗ lớn","unit":"cái","price":150000,"note":"6 người/bàn · dùng ở khu cộng đồng hoặc khu mái che","variants":[{"id":"cd","label":"khu cộng đồng"},{"id":"mc","label":"khu mái che"}],"aloneAs":"Bàn gỗ"},{"group":"thiet-bi","id":"bep-ga","name":"Bếp ga","unit":"cái","price":50000},{"group":"thiet-bi","id":"ga","name":"Ga","unit":"","price":35000},{"group":"thiet-bi","id":"noi-lau","name":"Nồi + muôi lẩu","unit":"","price":30000},{"group":"thiet-bi","id":"vi-nuong","name":"Vỉ nướng kẹp","unit":"cái","price":20000},{"group":"thiet-bi","id":"da","name":"Đá","unit":"túi","price":20000},{"group":"dich-vu","id":"tu-camp","name":"Phí tự camp","unit":"người","price":30000,"asStay":"Tự camp khu cộng đồng","note":"Khách tự mang lều, dựng ở khu cộng đồng"},{"group":"dich-vu","id":"lua-trai","name":"Lửa trại","unit":"lần","price":500000},{"group":"dich-vu","id":"phu-thu-at","name":"Phụ thu âm thanh, ánh sáng công suất lớn","unit":"lượt","price":1000000,"note":"Khi tổ chức sự kiện dùng hệ thống công suất lớn"}],"menu":[{"tab":"Lẩu & BBQ","groups":[{"title":"BBQ","feat":true,"items":[{"id":"bbq-bo-ke","name":"BBQ bờ kè","price":755000,"unit":"phần","desc":"Hàu, tôm, cánh gà, thịt ba chỉ lợn, bò nướng tảng, kim chi, bánh mỳ bơ, dưa chuột chẻ, rau củ + nước chấm + gia vị","tag":"2–3 người","bbq":true,"short":"bờ kè"},{"id":"bbq-mat-bien","name":"BBQ mặt biển","price":1495000,"unit":"phần","desc":"Hàu, mực hoặc bạch tuộc, tôm, cánh gà, thịt ba chỉ lợn, bò nướng tảng, lạp sườn, kim chi, bánh mỳ bơ, dưa chuột chẻ, rau củ + nước chấm + gia vị","tag":"5–6 người","bbq":true,"short":"mặt biển"}]},{"title":"Lẩu cá song","items":[{"id":"ca-song-2","name":"Cá song 2kg","price":1280000,"unit":"phần"},{"id":"ca-song-3","name":"Cá song 3kg","price":1920000,"unit":"phần"},{"id":"ca-song-4","name":"Cá song 4kg","price":2560000,"unit":"phần"}]},{"title":"Lẩu thập cẩm","items":[{"id":"tc-1","name":"Thập cẩm 1","price":1485000,"unit":"phần","desc":"Ghẹ, bề bề, tôm, ngao, mực, bò","tag":"6 người"},{"id":"tc-2","name":"Thập cẩm 2","price":995000,"unit":"phần","desc":"Bề bề, tôm, ngao, mực, bò","tag":"5 người"},{"id":"tc-3","name":"Thập cẩm 3","price":690000,"unit":"phần","desc":"Tôm, ngao, mực, bò","tag":"4 người"}]}]},{"tab":"Hải sản","groups":[{"title":"Theo đĩa","items":[{"id":"hs-muc-hap","name":"Mực hấp","price":350000,"unit":"đĩa"},{"id":"hs-muc-nhung","name":"Mực nhúng lẩu","price":350000,"unit":"đĩa"},{"id":"hs-tom-nhung","name":"Tôm nhúng lẩu","price":350000,"unit":"đĩa"},{"id":"hs-tom-hap","name":"Tôm hấp","price":350000,"unit":"đĩa"},{"id":"hs-bo-nhung","name":"Bò nhúng lẩu","price":220000,"unit":"đĩa"},{"id":"hs-ngao-nhung","name":"Ngao nhúng lẩu (ngao trắng)","price":150000,"unit":"đĩa"}]},{"title":"Theo cân (kg)","items":[{"id":"hs-hum-tre-nuong","name":"Tôm hùm tre nướng","price":1800000,"unit":"kg"},{"id":"hs-hum-tre-hap","name":"Tôm hùm tre hấp","price":1800000,"unit":"kg"},{"id":"hs-hum-bong-hap","name":"Tôm hùm bông hấp","price":2200000,"unit":"kg"},{"id":"hs-hum-bong-nuong","name":"Tôm hùm bông nướng","price":2200000,"unit":"kg"},{"id":"hs-ghe","name":"Ghẹ hấp","price":1100000,"unit":"kg"},{"id":"hs-cua-gach","name":"Cua gạch hấp","price":1100000,"unit":"kg"},{"id":"hs-cua-thit","name":"Cua thịt hấp","price":950000,"unit":"kg"},{"id":"hs-be-be","name":"Bề bề hấp","price":800000,"unit":"kg"},{"id":"hs-oc-huong","name":"Ốc hương hấp","price":750000,"unit":"kg"}]},{"title":"Ngao hấp (theo bát)","items":[{"id":"hs-ngao-hoa","name":"Ngao hoa hấp","price":300000,"unit":"bát"},{"id":"hs-ngao-2voi","name":"Ngao 2 vòi hấp","price":300000,"unit":"bát"},{"id":"hs-ngao-vang","name":"Ngao vàng hấp","price":350000,"unit":"bát"}]}]},{"tab":"Đồ gọi thêm","groups":[{"title":"Đồ nướng","items":[{"id":"dg-hau-nuong","name":"Hàu nướng","price":20000,"unit":"con"},{"id":"dg-hau-moi","name":"Hàu nướng mọi","price":20000,"unit":"con"},{"id":"dg-hau-mohanh","name":"Hàu nướng mỡ hành","price":20000,"unit":"con"},{"id":"dg-hau-phomai","name":"Hàu nướng phô mai","price":20000,"unit":"con"},{"id":"dg-tom-muoi-ot","name":"Tôm ướp muối ớt","price":210000,"unit":"đĩa"},{"id":"dg-muc-sate","name":"Mực ướp sate (không ướp)","price":210000,"unit":"đĩa"},{"id":"dg-muc-kho","name":"Mực khô nướng","price":300000,"unit":"con"},{"id":"dg-canh-ga","name":"Cánh gà","price":85000,"unit":"phần"},{"id":"dg-ba-chi","name":"Thịt ba chỉ lợn","price":125000,"unit":"đĩa"},{"id":"dg-bo-tang","name":"Bò nướng tảng","price":210000,"unit":"đĩa"},{"id":"dg-lap-suon","name":"Lạp sườn tươi","price":55000,"unit":"phần"}]},{"title":"Gà nguyên con","items":[{"id":"dg-ga-nuong","name":"Gà nướng","price":450000,"unit":"con"},{"id":"dg-ga-hap","name":"Gà hấp","price":450000,"unit":"con"},{"id":"dg-ga-rang-muoi","name":"Gà rang muối","price":450000,"unit":"con"}]},{"title":"Ăn kèm & món chiên","items":[{"id":"dg-kim-chi","name":"Kim chi","price":30000,"unit":"đĩa"},{"id":"dg-banh-my","name":"Bánh mỳ bơ","price":20000,"unit":"phần"},{"id":"dg-dua-chuot","name":"Dưa chuột chẻ","price":20000,"unit":"đĩa"},{"id":"dg-ngo-chien","name":"Ngô chiên","price":50000,"unit":"đĩa"},{"id":"dg-khoai-chien","name":"Khoai chiên","price":50000,"unit":"đĩa"},{"id":"dg-muc-chien","name":"Mực chiên + phồng tôm","price":350000,"unit":"đĩa"},{"id":"dg-phong-tom","name":"Phồng tôm","price":50000,"unit":"đĩa"}]},{"title":"Cơm & mỳ","items":[{"id":"dg-com-chien","name":"Cơm chiên hải sản","price":180000,"unit":"đĩa"},{"id":"dg-my-xao","name":"Mỳ xào hải sản","price":180000,"unit":"đĩa"}]}]},{"tab":"Cơm gia đình","groups":[{"title":"Món mặn","items":[{"id":"cgd-thit-rang","name":"Thịt rang cháy cạnh","price":180000,"unit":"đĩa"},{"id":"cgd-mam-tep","name":"Mắm tép chưng thịt","price":150000,"unit":"đĩa"},{"id":"cgd-trung-duc","name":"Trứng đúc thịt","price":110000,"unit":"đĩa"},{"id":"cgd-trung-ran","name":"Trứng rán","price":70000,"unit":"đĩa"},{"id":"cgd-trung-hau","name":"Trứng rán hàu","price":170000,"unit":"đĩa"},{"id":"cgd-ca-moi","name":"Cá mòi kho","price":180000,"unit":"nồi"},{"id":"cgd-ca-thu","name":"Cá thu 1 nắng","price":200000,"unit":"đĩa","variants":["rán","sốt cà chua"]},{"id":"cgd-ca-dui","name":"Cá đùi gà","price":180000,"unit":"đĩa","variants":["chiên mắm","rán"]}]},{"title":"Canh & cơm","items":[{"id":"cgd-canh-ngao","name":"Canh ngao chua","price":80000,"unit":"bát"},{"id":"cgd-canh-thit","name":"Canh thịt chua","price":80000,"unit":"bát"},{"id":"cgd-com","name":"Cơm trắng","price":30000,"unit":"bát"}]}]}]}</script>
 <script id="d-tpl" type="application/json">{"_huongDan":"Sửa nội dung mẫu: chỉ sửa chữ nằm trong dấu ngoặc kép. Mỗi dòng của đuôi chính sách là một mục, giữ dấu phẩy cuối dòng.","bookingTitle":"BOOKING - SOL CAMPING","confirmTitle":"XÁC NHẬN ĐẶT CHỖ - SOL CAMPING","confirmTail":["Chính sách hoàn và thay đổi lịch đặt chỗ:","- Ngày cuối tuần và dịp ngày lễ không được hoàn cọc nếu huỷ lịch, không lùi, không đổi lịch.","- Báo hủy lịch trước 72h check-in (trừ thứ Bảy, Chủ nhật): Hoàn 100% tiền cọc.","- Báo hủy lịch trước 48h check-in (trừ thứ Bảy, Chủ nhật): Hoàn 50% tiền cọc.","- Không hoàn cọc nếu khách báo huỷ lịch sau 48h kể từ giờ check-in.","- Chỉ được thay đổi lịch 01 lần (áp dụng ngày trong tuần lùi sang ngày trong tuần): tối đa 03 tháng.","- Trong trường hợp trời mưa, bão vào thứ Bảy, Chủ nhật: áp dụng lùi lịch (tối đa 03 tháng).","","Lưu ý quan trọng:","- Thời gian phục vụ: 9h-22h30 hằng ngày.","- Quý khách cần sử dụng cơ sở vật chất đúng mục đích và không làm hư hỏng. Nếu gây hư hỏng, quý khách sẽ phải chịu chi phí sửa chữa hoặc thay thế.","- Quý khách vui lòng giữ gìn vệ sinh khu vực chung, bao gồm lều trại, sàn, khu vực đốt lửa trại và các không gian phục vụ khác.","- Sau khi sử dụng, quý khách có trách nhiệm dọn dẹp, thu gom rác và sắp xếp lại khu vực sử dụng.","- Khi sử dụng khu vực đốt lửa trại, quý khách phải tuân thủ hướng dẫn của nhân viên và đảm bảo an toàn phòng cháy chữa cháy.","- Quý khách mang theo trẻ nhỏ cần đảm bảo giám sát trực tiếp trẻ trong suốt quá trình lưu trú tại Sol Camping.","- Lưu ý về âm thanh: Sau 22h dừng âm thanh lớn để không ảnh hưởng đến khách nghỉ qua đêm. Âm lượng tối đa: 90dB.","","- Vui lòng thanh toán tại quầy khu vực sân khấu trước khi ra về.","- Sol Camping chỉ sử dụng duy nhất 1 tài khoản để thanh toán, hãy kiểm tra lại thông tin để tránh sai xót.","","XIN CẢM ƠN 🍀❤️","","Thông tin liên hệ:","- Hotline: 0898191787 ","- Email: solcamping.service@gmail.com","- Địa chỉ: https://maps.app.goo.gl/MKS7kRFU9JMBbM1B8","","Thông tin chuyển khoản:","- STK: 103884361929","- Ngân hàng: VietinBank","- Chủ tk: HOANG THI THANH HANG","","Hân hạnh được đón tiếp quý khách tại Sol Camping! 🌅 ⛺ 🎶"]}</script>
 <script>
 (function(){
@@ -343,17 +358,30 @@ async function loadData(){
   }
 }
 
+/* món có 2 kiểu nấu cùng giá: "variants" trong prices.json được tách thành các món riêng */
+function expandMenu(p){
+  p.menu.forEach(t => t.groups.forEach(g => {
+    g.items = g.items.flatMap(it => Array.isArray(it.variants) && it.variants.length
+      ? it.variants.map((v, i) => { const o = Object.assign({}, it, {id: it.id + '-' + i, name: it.name + ' ' + v, from: it.id, vi: i}); delete o.variants; return o; })
+      : [it]);
+  }));
+}
+
 /* ===== trạng thái ===== */
 const DRAFT = 'sol-ws-draft-v1';
 let S;
 const freshState = () => ({
   f: { name:'', phone:'', source:P.settings.defaultSource || 'page', inDate:todayVN(), inTime:'16:00', durMin:(P.settings.defaultDurationHours || 6) * 60, outDate:'', outTime:'',
        guestMode:'total', guestTotal:2, adults:2, kids:0, vitri:'', note:'', deposit:'', depositManual:false, prev:'', depositDate:todayVN() },
-  qty: {}, extra: []
+  qty: {}, opt: {}, extra: []
 });
 function recalcOut(){ const e = new Date(parseISO(S.f.inDate, S.f.inTime).getTime() + S.f.durMin * 60000); S.f.outDate = isoOf(e); S.f.outTime = hm(e); }
 const getQ = k => k.startsWith('f:') ? (+S.f[k.slice(2)] || 0) : (S.qty[k] || 0);
 const setQ = (k, v) => { if (k.startsWith('f:')) S.f[k.slice(2)] = v; else S.qty[k] = v; };
+/* lựa chọn phụ của thiết bị (vd: bàn gỗ dùng ở khu cộng đồng hay khu mái che); mặc định là lựa chọn đầu tiên */
+const varOf = r => (Array.isArray(r.variants) && r.variants.length) ? (r.variants.find(v => v.id === S.opt[r.id]) || r.variants[0]) : null;
+const rFull = r => r.name + (varOf(r) ? ' ' + varOf(r).label : '');
+const rBill = r => (r.billLabel || r.name) + (varOf(r) ? ' ' + varOf(r).label : '');
 const saveDraft = () => safe(() => localStorage.setItem(DRAFT, JSON.stringify(S)));
 const loadDraft = () => { const j = safe(() => JSON.parse(localStorage.getItem(DRAFT))); return j && j.f && j.qty ? j : null; };
 
@@ -363,8 +391,8 @@ const stpHtml = (key, o={}) => `<div class="stp" data-key="${key}" data-step="${
 function renderStays(){
   const groups = [];
   P.stays.forEach(s => { let g = groups.find(x => x.name === s.group); if (!g) groups.push(g = {name:s.group, items:[]}); g.items.push(s); });
-  $('#stayGroups').innerHTML = groups.map(g => `
-    <div class="sub"><h3>${esc(g.name)}</h3><small>${esc((P.stayGroups || {})[g.name] || '')}</small></div>
+  $('#stayGroups').innerHTML = groups.map((g, gi) => `
+    <div class="sub" id="sg-${gi}"><h3>${esc(g.name)}</h3><small>${esc((P.stayGroups || {})[g.name] || '')}</small></div>
     <div class="list">${g.items.map(s => `
       <div class="item"><div><h4>${esc(s.short || s.name)}</h4></div>
         <p>${esc(s.desc || '')}</p>
@@ -374,12 +402,29 @@ function renderStays(){
 function renderRentals(){
   const G = [['thiet-bi','Thiết bị cho thuê / bán','Than, ga bán theo túi, bình'], ['dich-vu','Dịch vụ thêm','Tự camp, lửa trại, phụ thu sự kiện']];
   $('#rentals').innerHTML = G.map(([k, title, hint]) => `
-    <div class="sub"><h3>${title}</h3><small>${hint}</small></div>
+    <div class="sub" id="r-${k}"><h3>${title}</h3><small>${hint}</small></div>
     <div class="list">${P.rentals.filter(r => r.group === k).map(r => `
       <div class="item"><div><h4>${esc(r.name)}</h4></div>
         <p>${esc(r.note || '')}</p>
         <div class="pr">${vnd(r.price)} <small>${r.unit ? '/ ' + esc(r.unit) : ''}</small></div>
+        ${Array.isArray(r.variants) && r.variants.length ? `<div class="seg vsel" data-opt="${esc(r.id)}" role="group" aria-label="Chọn khu sử dụng">${r.variants.map(v => `<button type="button" data-v="${esc(v.id)}">${esc(v.label)}</button>`).join('')}</div>` : ''}
         <div class="ctl">${stpHtml('r:' + r.id)}</div></div>`).join('')}</div>`).join('');
+}
+/* thanh chuyển nhanh giữa các mục */
+function renderNav(){
+  const groups = []; P.stays.forEach(x => { if (!groups.includes(x.group)) groups.push(x.group); });
+  const items = [['Khách & giờ', 's-khach']].concat(groups.map((g, i) => [g.replace(/^Khu /, '').replace(/^./, c => c.toUpperCase()), 'sg-' + i]),
+    [['Thiết bị', 'r-thiet-bi'], ['Dịch vụ', 'r-dich-vu'], ['Đồ ăn', 's-food'], ['Phụ thu', 's-extra'], ['Bill', 'out', 'only-m']]);
+  $('#qn').innerHTML = items.map(([l, id, cls]) => `<a href="#${id}" data-t="${id}" class="${cls || ''}">${esc(l)}</a>`).join('');
+}
+let navTick = 0, navCur = null;
+function markNav(){
+  navTick = 0;
+  const lim = $('#qnav').getBoundingClientRect().bottom + 24; let cur = null;
+  $$('#qn a').forEach(a => { if (a.offsetParent === null) return; const el = document.getElementById(a.dataset.t); if (el && el.getBoundingClientRect().top <= lim) cur = a; });
+  $$('#qn a').forEach(a => a.classList.toggle('on', a === cur));
+  if (cur && cur !== navCur) { const n = $('#qn'); n.scrollTo({left: cur.offsetLeft - (n.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth'}); }
+  navCur = cur;
 }
 let curTab = 0;
 function renderMenu(){
@@ -416,7 +461,7 @@ function renderStatic(){
   const opts = []; for (let h = 0; h < 24; h++) for (const m of [0, 30]) opts.push(`<option value="${pad(h)}:${pad(m)}">${viTime(pad(h) + ':' + pad(m))}</option>`);
   $('#inTime').innerHTML = opts.join(''); $('#outTime').innerHTML = opts.join('');
   $('#hourChips').innerHTML = ['09:00','10:00','14:00','15:00','16:00','17:00'].map(t => `<button class="pill" type="button" data-hr="${t}">${viTime(t)}</button>`).join('');
-  $('#durChips').innerHTML = [3,4,6,8,10].map(h => `<button class="pill" type="button" data-dh="${h}">${h}h</button>`).join('');
+  $('#durChips').innerHTML = [3,4,6,8,10].map(h => `<button class="pill" type="button" data-dh="${h}">${h}h</button>`).join('') + '<button class="pill" type="button" data-night title="Nhận 14h, trả 12h hôm sau">Qua đêm</button>';
   const t0 = parseISO(todayVN()), add = n => isoOf(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + n));
   const toDow = d => { let n = 0; while (parseISO(add(n)).getDay() !== d) n++; return add(n); };
   $('#dayChips').innerHTML = [['Hôm nay', add(0)], ['Ngày mai', add(1)], ['Thứ Bảy', toDow(6)], ['Chủ nhật', toDow(0)]].map(([l, d]) => `<button class="pill" type="button" data-day="${d}">${l}</button>`).join('');
@@ -445,7 +490,7 @@ function compute(){
   P.menu.forEach(t => t.groups.forEach(g => g.items.forEach(it => { const n = getQ(it.id); if (!n) return; const a = it.price * n; food.push({it, n, a}); row('Đồ ăn', it.name, it.unit === 'kg' ? kgTxt(n) + 'kg' : (n > 1 ? 'x' + n : ''), a); })));
 
   const rent = {};
-  P.rentals.forEach(r => { const n = getQ('r:' + r.id); if (!n) return; const a = r.price * n; rent[r.id] = {r, n, a}; row(r.group === 'dich-vu' ? 'Dịch vụ' : 'Thiết bị', r.name, n > 1 ? 'x' + n : '', a); });
+  P.rentals.forEach(r => { const n = getQ('r:' + r.id); if (!n) return; const a = r.price * n; rent[r.id] = {r, n, a}; row(r.group === 'dich-vu' ? 'Dịch vụ' : 'Thiết bị', rFull(r), n > 1 ? 'x' + n : '', a); });
 
   const extras = S.extra.map(e => ({name:(e.name || '').trim(), a:parseAmt(e.amt)})).filter(e => e.a || e.name);
   extras.forEach(e => { if (e.a) row('Phụ thu / điều chỉnh', e.name || 'Khoản khác', '', e.a); });
@@ -465,8 +510,13 @@ function compute(){
   const B = [T.bookingTitle || 'BOOKING - SOL CAMPING', ` - Khách hàng: ${f.name}`, ` - Số điện thoại: ${f.phone}`, '', 'Chi tiết đặt chỗ:',
     `- Thời gian check in: ${viTime(f.inTime)} ngày ${viDate(f.inDate)}`,
     `- Thời gian check out: ${viTime(f.outTime)} ngày ${viDate(f.outDate)}`];
-  if (stays.length) stays.forEach(x => B.push(`- Loại hình lều/sàn: ${x.s.name}${x.n > 1 ? ' x' + x.n : ''} = ${money(x.a)}`));
-  else B.push('- Loại hình lều/sàn: không thuê');
+  /* "loại hình" ngoài sàn/lều: tự camp luôn hiện; bàn gỗ chỉ hiện khi khách không thuê sàn/lều/tự camp nào khác */
+  const pseudo = [];
+  P.rentals.forEach(r => { if (r.asStay && rent[r.id]) pseudo.push(r.asStay); });
+  if (!stays.length && !pseudo.length) P.rentals.forEach(r => { if (r.aloneAs && rent[r.id]) pseudo.push(r.aloneAs + (varOf(r) ? ' ' + varOf(r).label : '')); });
+  stays.forEach(x => B.push(`- Loại hình lều/sàn: ${x.s.name}${x.n > 1 ? ' x' + x.n : ''} = ${money(x.a)}`));
+  pseudo.forEach(n => B.push(`- Loại hình lều/sàn: ${n}`));
+  if (!stays.length && !pseudo.length) B.push('- Loại hình lều/sàn: không thuê');
   B.push('- Số sàn: ');
   B.push(`- Số khách: ${guestTxt}`);
   const D = []; /* các dòng đồ ăn / dụng cụ / phụ thu / ghi chú: dùng chung cho BILL và XÁC NHẬN */
@@ -479,9 +529,9 @@ function compute(){
   const rentVal = x => x.r.fmt === 'star' ? `${x.n}*${money(x.r.price)} = ${money(x.a)}` : x.r.fmt === 'kg' ? `${x.n * (x.r.kgPer || 1)}kg = ${money(x.a)}` : defFmt(x.n, x.r.price);
   (P.billFixed || []).forEach(g => {
     const got = g.ids.map(id => { fixedIds.add(id); return rent[id]; }).filter(Boolean);
-    if (got.length) got.forEach(x => D.push(`- ${x.r.billLabel || x.r.name}: ${rentVal(x)}`)); else D.push(`- ${g.label}: 0`);
+    if (got.length) got.forEach(x => D.push(`- ${rBill(x.r)}: ${rentVal(x)}`)); else D.push(`- ${g.label}: 0`);
   });
-  P.rentals.forEach(r => { if (fixedIds.has(r.id) || !rent[r.id]) return; D.push(`- ${r.billLabel || r.name}: ${rentVal(rent[r.id])}`); });
+  P.rentals.forEach(r => { if (fixedIds.has(r.id) || !rent[r.id]) return; D.push(`- ${rBill(r)}: ${rentVal(rent[r.id])}`); });
   extras.forEach(e => D.push(`- ${e.name || 'Khoản khác'}: ${money(e.a)}`));
   if (f.note.trim()) D.push(`- Ghi chú: ${f.note.trim().replace(/\s*\n\s*/g, '; ')}`);
   B.push(...D);
@@ -489,7 +539,7 @@ function compute(){
 
   /* ---- mẫu XÁC NHẬN ---- */
   const C = [`${T.confirmTitle || 'XÁC NHẬN ĐẶT CHỖ - SOL CAMPING'} `, ` Khách hàng: ${f.name}`, ` Số điện thoại: ${f.phone}`, 'Chi tiết đặt chỗ:',
-    `- Loại hình lều/sàn: ${stays.length ? stays.map(x => x.s.name + (x.n > 1 ? ' x' + x.n : '')).join(', ') : 'không thuê'}`,
+    `- Loại hình lều/sàn: ${stays.length || pseudo.length ? stays.map(x => x.s.name + (x.n > 1 ? ' x' + x.n : '')).concat(pseudo).join(', ') : 'không thuê'}`,
     `- Số sàn: ${f.vitri.trim()}`,
     `- Thời gian check in: ${viTime(f.inTime)} ngày ${viDate(f.inDate)} `,
     `- Thời gian check out: ${viTime(f.outTime)} ngày ${viDate(f.outDate)} `,
@@ -500,7 +550,8 @@ function compute(){
   const sc = P.settings.sheetCols || [];
   const foodCell = food.map(x => `${x.it.unit === 'kg' ? kgTxt(x.n) + 'kg' : x.n} ${x.it.name}`).join('\n');
   const notes = [`Số khách: ${guestTxt}`];
-  P.rentals.forEach(r => { if (sc.includes(r.id) || !rent[r.id]) return; const x = rent[r.id]; notes.push(`${r.name} ${x.n}${r.unit && r.unit !== 'cái' ? ' ' + r.unit : ''}`); });
+  P.rentals.forEach(r => { if (sc.includes(r.id) || !rent[r.id]) return; const x = rent[r.id]; notes.push(`${rFull(r)} ${x.n}${r.unit && r.unit !== 'cái' ? ' ' + r.unit : ''}`); });
+  P.rentals.forEach(r => { const v = varOf(r); if (sc.includes(r.id) && rent[r.id] && v && v !== r.variants[0]) notes.push(`${r.name} ${v.label}`); });
   stays.filter(x => !x.s.sang || false).forEach(x => notes.push(x.s.name + (x.n > 1 ? ' x' + x.n : '')));
   extras.forEach(e => notes.push(`${e.name || 'Khoản khác'}${e.a ? ' ' + money(e.a) : ''}`));
   if (f.note.trim()) notes.push(f.note.trim().replace(/\s*\n\s*/g, '; '));
@@ -521,6 +572,7 @@ function flagsFor(c){
   if (e <= s) add('err', 'Giờ check-out phải sau check-in');
   if (s < nowVN()) add('info', 'Check-in đã qua so với giờ hiện tại (giờ Việt Nam)');
   if (c.stays.length && c.stays.every(x => x.s.cap)) { const cap = c.stays.reduce((a, x) => a + x.s.cap * x.n, 0); if (c.guests > cap) add('warn', `Số khách (${c.guests}) vượt sức chứa ${cap} người. Chỉ là cảnh báo, nên thêm sàn.`); }
+  if (c.stays.some(x => x.s.night) && (e - s) / 3600000 < 10) add('info', `Gói qua đêm: thường nhận ${P.settings.nightStart || '14:00'}, trả 12h hôm sau (bấm "Qua đêm" ở thời lượng để đặt nhanh).`);
   const hol = (P.settings.holidays || []).includes(f.inDate), we = [0, 6].includes(s.getDay());
   if (we || hol) add('warn', `${hol ? 'Ngày lễ' : DOW[s.getDay()]}: không hoàn cọc, không lùi, không đổi lịch.`);
   else { const fmt = d => `${pad(d.getHours())}h${pad(d.getMinutes()) === '00' ? '' : pad(d.getMinutes())} ${d.getDate()}/${d.getMonth()+1}`;
@@ -555,6 +607,8 @@ function sync(){
   $('#depDate').value = f.depositDate;
   $('#durTxt').textContent = (f.durMin / 60).toString().replace('.', ',') + 'h';
   $$('#durChips [data-dh]').forEach(b => b.classList.toggle('on', +b.dataset.dh * 60 === f.durMin));
+  $$('#durChips [data-night]').forEach(b => b.classList.toggle('on', f.inTime === (P.settings.nightStart || '14:00') && f.durMin === (P.settings.nightHours || 22) * 60));
+  $$('.vsel').forEach(w => { const r = P.rentals.find(x => x.id === w.dataset.opt), v = r && varOf(r); $$('button', w).forEach(b => b.classList.toggle('on', !!v && b.dataset.v === v.id)); });
   $$('#hourChips [data-hr]').forEach(b => b.classList.toggle('on', b.dataset.hr === f.inTime));
   $$('#dayChips [data-day]').forEach(b => b.classList.toggle('on', b.dataset.day === f.inDate));
   $$('#guestMode button').forEach(b => b.classList.toggle('on', b.dataset.m === f.guestMode));
@@ -584,6 +638,8 @@ function bind(){
     const t = e.target.closest('#tabs .tab'); if (t) { curTab = +t.dataset.i; $$('#tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t)); applyFilter(); return; }
     const dc = e.target.closest('[data-day]'); if (dc) { S.f.inDate = dc.dataset.day; recalcOut(); sync(); return; }
     const hc = e.target.closest('[data-hr]'); if (hc) { S.f.inTime = hc.dataset.hr; recalcOut(); sync(); return; }
+    const vb = e.target.closest('.vsel button'); if (vb) { S.opt[vb.parentElement.dataset.opt] = vb.dataset.v; sync(); return; }
+    if (e.target.closest('[data-night]')) { S.f.inTime = P.settings.nightStart || '14:00'; S.f.durMin = (P.settings.nightHours || 22) * 60; recalcOut(); sync(); return; }
     const dh = e.target.closest('[data-dh]'); if (dh) { S.f.durMin = +dh.dataset.dh * 60; recalcOut(); sync(); return; }
     const dd = e.target.closest('[data-dur]'); if (dd) { S.f.durMin = Math.max(30, S.f.durMin + (+dd.dataset.dur)); recalcOut(); sync(); return; }
     const gm = e.target.closest('#guestMode button'); if (gm) { const was = S.f.guestMode; S.f.guestMode = gm.dataset.m;
@@ -606,6 +662,7 @@ function bind(){
   $('#prev').addEventListener('input', e => { S.f.prev = e.target.value; sync(); }); $('#prev').addEventListener('blur', sync);
   $('#depDate').addEventListener('change', e => { S.f.depositDate = e.target.value || todayVN(); sync(); });
   $('#q').addEventListener('input', applyFilter);
+  window.addEventListener('scroll', () => { if (!navTick) navTick = requestAnimationFrame(markNav); }, {passive:true}); window.addEventListener('resize', markNav);
   $('#chkB').addEventListener('change', () => renderOut(last));
   $('#btnAddX').addEventListener('click', () => { S.extra.push({name:'', amt:''}); renderExtra(); const r = $$('#extraList .xrow input[data-x=name]'); r[r.length - 1].focus(); sync(); });
   $('#extraList').addEventListener('input', e => { const i = e.target.closest('.xrow'); if (!i) return; S.extra[+i.dataset.i][e.target.dataset.x] = e.target.value; sync(); });
@@ -621,11 +678,13 @@ function clamp(s, v){ const step = +s.dataset.step, mn = +s.dataset.min, mx = +s
 
 /* ===== khởi động ===== */
 (async function init(){
-  await loadData();
+  await loadData(); expandMenu(P);
   S = freshState(); const d = loadDraft();
-  if (d) { S.f = Object.assign(S.f, d.f); S.qty = d.qty; S.extra = Array.isArray(d.extra) ? d.extra : []; }
+  if (d) { S.f = Object.assign(S.f, d.f); S.qty = d.qty; S.opt = d.opt && typeof d.opt === 'object' ? d.opt : {}; S.extra = Array.isArray(d.extra) ? d.extra : []; }
+  /* đơn nháp cũ còn món chưa tách kiểu nấu: gán vào kiểu đầu tiên để không mất */
+  P.menu.forEach(t => t.groups.forEach(g => g.items.forEach(it => { if (it.from && S.qty[it.from]) { if (it.vi === 0) S.qty[it.id] = S.qty[it.from]; delete S.qty[it.from]; } })));
   if (!S.f.outDate) recalcOut();
-  renderStatic(); renderStays(); renderRentals(); renderMenu(); renderExtra(); applyFilter(); bind(); sync();
+  renderStatic(); renderStays(); renderRentals(); renderMenu(); renderExtra(); renderNav(); applyFilter(); bind(); sync(); markNav();
 })();
 })();
 </script>
