@@ -52,8 +52,8 @@
   "nightHours": 22
  },
  "stayGroups": {
-  "Mặt biển": "Combo: lượt 6 tiếng hoặc qua đêm · Sàn: qua đêm",
-  "Bờ kè": "Combo: lượt 6 tiếng hoặc qua đêm · Sàn: qua đêm",
+  "Mặt biển": "Combo, sàn: lượt 6 tiếng hoặc qua đêm",
+  "Bờ kè": "Combo, sàn: lượt 6 tiếng hoặc qua đêm",
   "Khu sân khấu": "Tổ chức sự kiện · giá theo lượt",
   "Khu cộng đồng": "Bao khu · giá theo lượt"
  },
@@ -79,6 +79,17 @@
    "cap": 8,
    "sang": true,
    "night": true,
+   "max": 20
+  },
+  {
+   "group": "Mặt biển",
+   "id": "san-mb-6h",
+   "name": "Sàn mặt biển",
+   "desc": "Chưa gồm bàn ghế · tối đa 18 người",
+   "price": 595000,
+   "per": "/ lượt 6 tiếng",
+   "cap": 18,
+   "sang": true,
    "max": 20
   },
   {
@@ -114,6 +125,17 @@
    "cap": 4,
    "sang": true,
    "night": true,
+   "max": 20
+  },
+  {
+   "group": "Bờ kè",
+   "id": "san-bk-6h",
+   "name": "Sàn bờ kè",
+   "desc": "Chưa gồm bàn ghế · tối đa 10 người",
+   "price": 250000,
+   "per": "/ lượt 6 tiếng",
+   "cap": 10,
+   "sang": true,
    "max": 20
   },
   {
